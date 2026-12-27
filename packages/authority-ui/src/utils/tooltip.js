@@ -81,7 +81,7 @@ window.addEventListener("load", () => {
 			e.target.matches(".ant-table td>span") ||
 			e.target.matches(".ant-table th") ||
 			e.target.matches(".ant-table th>div") ||
-			e.target.matches(".ant-select-dropdown-menu-item") ||
+			e.target.matches(".ant-select-item-option") ||
 			e.target.matches("*[hstip]")
 		) {
 			//table,某些列表不出tooltip

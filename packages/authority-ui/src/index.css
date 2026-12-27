@@ -1,5 +1,99 @@
 * {
-  /* -webkit-box-sizing:border-box; */
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
+}
+
+/*
+ * Semantic color layer driven by VS Code webview theme variables.
+ * Every SCSS color token resolves through these variables so both custom
+ * business styles and legacy AntD overrides follow light/dark/high-contrast.
+ */
+:root {
+  --hs-bg: var(--vscode-editor-background, #ffffff);
+  --hs-surface: var(--vscode-sideBar-background, var(--hs-bg));
+  --hs-surface-subtle: var(--vscode-editorWidget-background, var(--hs-bg));
+
+  --hs-fg: var(--vscode-editor-foreground, #1d2129);
+  --hs-fg-secondary: var(--vscode-descriptionForeground, #4e5969);
+  --hs-fg-muted: var(--vscode-descriptionForeground, #86909c);
+  --hs-fg-disabled: var(--vscode-disabledForeground, #c9cdd4);
+  --hs-on-primary: var(--vscode-button-foreground, #ffffff);
+
+  --hs-border: var(--vscode-panel-border, var(--vscode-input-border, #e5e6eb));
+  --hs-border-strong: var(--vscode-contrastBorder, var(--vscode-focusBorder, #c9cdd4));
+
+  --hs-primary: #1665d8;
+  --hs-primary-hover: #2ab6e5;
+  --hs-primary-soft: var(--vscode-list-activeSelectionBackground, #e8effb);
+  --hs-primary-border: #8ab2eb;
+
+  --hs-success: #34aa44;
+  --hs-success-soft: rgba(52, 170, 68, 0.12);
+  --hs-success-border: rgba(52, 170, 68, 0.35);
+
+  --hs-danger: var(--vscode-errorForeground, #e6492d);
+  --hs-danger-soft: rgba(230, 73, 45, 0.12);
+  --hs-danger-border: rgba(230, 73, 45, 0.35);
+
+  --hs-warning: #f97a00;
+  --hs-warning-hover: #fb9c40;
+  --hs-yellow: #fab314;
+
+  --hs-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --hs-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+body.vscode-dark,
+body.vscode-high-contrast {
+  --hs-bg: var(--vscode-editor-background, #1e1e1e);
+  --hs-surface-subtle: var(--vscode-editorWidget-background, #252526);
+  --hs-fg-secondary: var(--vscode-descriptionForeground, #cccccc);
+  --hs-fg-muted: var(--vscode-descriptionForeground, #9d9d9d);
+  --hs-fg-disabled: var(--vscode-disabledForeground, #6e6e6e);
+  --hs-on-primary: var(--vscode-button-foreground, #ffffff);
+  --hs-border: var(--vscode-panel-border, #3c3c3c);
+  --hs-border-strong: var(--vscode-contrastBorder, var(--vscode-focusBorder, #5a5a5a));
+
+  --hs-primary: #4096ff;
+  --hs-primary-hover: #69b1ff;
+  --hs-primary-soft: var(--vscode-list-activeSelectionBackground, #094771);
+  --hs-primary-border: #4daafc;
+
+  --hs-success: var(--vscode-testing-iconPassed, #6fc265);
+  --hs-success-soft: rgba(111, 194, 101, 0.16);
+  --hs-success-border: rgba(111, 194, 101, 0.4);
+
+  --hs-danger: var(--vscode-errorForeground, #f48771);
+  --hs-danger-soft: rgba(244, 135, 113, 0.16);
+  --hs-danger-border: rgba(244, 135, 113, 0.4);
+
+  --hs-warning: #ff9d4d;
+  --hs-warning-hover: #ffb57d;
+  --hs-yellow: #ffd666;
+
+  --hs-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --hs-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--hs-bg);
+  color: var(--hs-fg);
+}
+
+body.vscode-dark .module .content .card,
+body.vscode-dark .cardCls,
+body.vscode-dark .ant-collapse .ant-collapse-header {
+  background-color: var(--hs-surface);
+  color: var(--hs-fg);
+}
+
+body.vscode-dark ::-webkit-scrollbar-track-piece {
+  background-color: var(--hs-bg);
+}
+
+body.vscode-dark ::-webkit-scrollbar-thumb {
+  background-color: var(--hs-border-strong);
+  box-shadow: inset 0 0 0 2px var(--hs-bg);
 }

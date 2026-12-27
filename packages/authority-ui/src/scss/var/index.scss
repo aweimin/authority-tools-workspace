@@ -1,6 +1,5 @@
 @import "~/style";
-// @import "./colors";
-$status-serious: $red_5; // Seious、严重、高危、高报警状态
+
 //----HSCS目前使用的
 $hs-module-margin-top: 20px; //每个模块上下边距
 $hs-module-margin-left: 28px; //每个模块左右边距
@@ -11,36 +10,3 @@ $hs-module-pagination-height: 64px; //分页栏的高度
 $hs-drawer-bottombar-margin-top: 40px;
 $hs-drawer-bottombar-margin-left: 12px;
 $hs-drawer-bottombar-buttons-hgap: 16px;
-$hs-form-width-small: 520px;
-
-$status-high: $orange_5; // 危险级别高预警、故障、提示性状态
-$status-high-opacity: rgba(238, 138, 7, 0.3);
-$status-high-hover: $orange_6; // hover - 危险级别高预警、故障、提示性状态
-$status-high-background: #fcf6ed; // 背景色 - 危险级别高预警、故障、提示性状态
-$status-high-gradient: #ffcfa1;
-
-$status-mid: $yellow_5; // 危险级别中等、低故障、中级预警状态
-$status-mid-opacity: rgba(228, 203, 17, 0.3);
-$status-mid-hover: #e29300; // hover - 危险级别中等、低故障、中级预警状态
-$status-mid-background: #fcf9e7; // 背景色 - 危险级别中等、低故障、中级预警状态
-$status-mid-gradient: #ffe5b1;
-
-$status-low: $geek_blue_3; // 危险级别低、低威胁、低级预警状态
-$status-low-opacity: rgba(25, 145, 235, 0.3);
-$status-low-hover: $geek_blue_5; // hover - 危险级别低、低威胁、低级预警状态
-$status-low-background: #edf6fb; // 背景色 - 危险级别低、低威胁、低级预警状态
-$status-low-gradient: #bfe4ff;
-
-$status-healthy: $green_5; // 健康状态，运行良好
-$status-healthy-hover: $green_6; // hover - 健康状态，运行良好
-$status-healthy-background: #f0f7ec; // 背景色 - 健康状态，运行良好
-
-$status-offline: $text_1; // 宕机、未运行、关闭等状态
-$status-offline-hover: $text_2; // hover - 宕机、未运行、关闭等状态
-$status-offline-background: #f8f8f8; // 背景色 - 宕机、未运行、关闭等状态
-
-$base-color-filter-value: url("../../images/filter/menuFilter.svg#filter-primitives-menu");
-$base-color-filter-logout: url("../../images/filter/logouttFilter.svg#filter-primitives-logout");
-
-$custom-screen-prefix: custom-screen;
-$full-screen-prefix: full-screen;

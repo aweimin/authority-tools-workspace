@@ -87,7 +87,7 @@ body * {
 }
 
 .react-grid-layout {
-	background-color: #f7f8fa;
+	background-color: $gray_0;
 }
 
 .react-grid-item.react-grid-placeholder {
@@ -206,10 +206,10 @@ body * {
 	color: $text_5;
 	border-radius: 6px;
 	border-width: 0;
-	box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.05);
+	box-shadow: var(--hs-shadow);
 
 	&:hover {
-		box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+		box-shadow: var(--hs-shadow-hover);
 	}
 }
 
@@ -218,143 +218,13 @@ body * {
 	text-overflow: ellipsis;
 }
 
-//用于处理andt的 radio group分开后的样式问题
-.radio-margin-buttons {
-	.ant-radio-group-outline {
-		> label {
-			border-radius: 4px;
-		}
-		> :not(:last-child) {
-			margin-right: 12px;
-		}
-		> :not(:first-child) {
-			&::before {
-				display: none;
-			}
-			border-width: 1px;
-		}
-		.ant-radio-button-wrapper-checked {
-			border-right-color: #1682d3 !important;
-			&:hover {
-				border-right-color: #3a9ee0 !important;
-			}
-			&:active {
-				border-right-color: #0961ad !important;
-			}
-		}
-
-		.ant-radio-button-wrapper-disabled {
-			border-right-color: #e5e5e5 !important;
-		}
-	}
-}
-// 处理页面高度不够时menu出滚动条，以及滚动条的样式
+//处理页面高度不够时menu出滚动条，以及滚动条的样式
 .menu {
 	display: flex;
 	overflow-x: hidden;
 	overflow-y: auto;
 	flex-direction: column;
 	height: 100%;
-}
-
-.hs-steps-class {
-	.ant-steps-item-wait {
-		.ant-steps-item-icon {
-			background-color: $gray_2;
-			border-color: $gray_2;
-			& > .ant-steps-icon {
-				color: $fill_w;
-			}
-		}
-	}
-	.ant-steps-item-finish {
-		.ant-steps-item-icon {
-			background-color: $green_0;
-			.ant-steps-icon {
-				color: $fill_w;
-			}
-		}
-	}
-	.ant-steps-item-title {
-		font-size: $font-size-base;
-		line-height: 28px;
-	}
-	.ant-steps-item-icon {
-		border-width: 0px;
-		align-items: center;
-		justify-content: center;
-		display: inline-flex;
-		font-size: $font-size-base;
-		width: 28px;
-		height: 28px;
-		& > .ant-steps-icon {
-			top: 0px;
-		}
-	}
-	.ant-steps-item-title::after {
-		top: 50%;
-		transform: translateY(-50%);
-	}
-	.ant-steps-item-process {
-		.ant-steps-item-icon {
-			background: $green_0;
-		}
-	}
-	//下面对antd样式做了大改
-	@mixin ant-steps-item-fn($titleColor: $text_5, $beforeColor: $green_0, $afterColor: $gray_2) {
-		&:not(:last-child) {
-			& > .ant-steps-item-container {
-				& > .ant-steps-item-content {
-					& > .ant-steps-item-title {
-						&::before {
-							top: 50%;
-							transform: translateY(-50%);
-							height: 1px;
-							order: 9999;
-							background-color: $beforeColor;
-							margin-left: 16px;
-							content: "";
-							position: relative;
-							flex: 1 1 auto;
-						}
-					}
-				}
-			}
-		}
-		& > .ant-steps-item-container {
-			display: flex;
-			& > .ant-steps-item-content {
-				flex: 1 1 auto;
-				display: flex;
-				& > .ant-steps-item-title {
-					color: $titleColor;
-					display: flex;
-					flex: 1 1 auto;
-					padding-right: 0px;
-				}
-				& > .ant-steps-item-title {
-					&::after {
-						order: 10000;
-						background-color: $afterColor;
-						width: auto;
-						display: inline-block;
-						left: 0px;
-						position: relative;
-						flex: 1 1 auto;
-					}
-				}
-			}
-		}
-	}
-	.ant-steps-item-process {
-		@include ant-steps-item-fn();
-	}
-	.ant-steps-item-finish {
-		@include ant-steps-item-fn($text_5, $green_0, $green_0);
-	}
-	.ant-steps-item-wait {
-		@include ant-steps-item-fn($text_3, $gray_2, $gray_2);
-	}
 }
 
 //top 10 most critical cves
@@ -364,10 +234,10 @@ body * {
 	}
 }
 .runtime-status-learning {
-	color: #34aa44;
+	color: $green_5;
 }
 .runtime-status-relearning {
-	color: #34aa44;
+	color: $green_5;
 }
 
 .g2-tooltip-list-hs {
@@ -375,14 +245,14 @@ body * {
 }
 
 .deploy-switch-checked-alert {
-	background-color: #f97a00 !important;
+	background-color: $orange_5 !important;
 }
 
 .deploy-switch-checked-green {
-	background-color: #34aa44 !important;
+	background-color: $green_5 !important;
 }
 .deploy-switch-no-checked-grey {
-	background-color: #ccc !important;
+	background-color: $gray_3 !important;
 }
 
 .editable-cell {
@@ -400,14 +270,13 @@ body * {
 
 .editable-row:hover .editable-cell-value-wrap {
 	border-radius: 4px;
-	border: 1px solid #999;
+	border: 1px solid $gray_4;
 	padding: 0;
 }
 
 // 用于字体为蓝色可点击
-// dsgp:组件库的$geek_blue_3;
 .text-active {
-	color: #055ddc;
+	color: $geek_blue_5;
 	cursor: pointer;
 }
 .hs-drag-enable-cls {

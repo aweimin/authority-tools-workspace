@@ -1,7 +1,8 @@
-import { ThemeConfig } from "antd";
+import { theme as antdTheme, type ThemeConfig } from "antd";
 import { GEEK_BLUE_5, GEEK_BLUE_0, TEXT_4, TEXT_1, GRAY_2, GRAY_1, GRAY_0, FILL_W, GREEN_5, TEXT_5 } from "./colors";
+import type { VscodeThemeMode } from "./vscodeTheme";
 //调整token中ThemeConfig不支持的属性，如有问题，可继续修改
-const theme: ThemeConfig = {
+const lightTheme: ThemeConfig = {
 	token: {
 		fontSize: 12,
 		fontSizeLG: 14,
@@ -121,4 +122,90 @@ const theme: ThemeConfig = {
 		},
 	},
 };
-export default theme;
+// Dark / high-contrast VS Code themes: keep the same sizing, let antd derive
+// dark colors instead of reusing the light-only hardcoded colors above.
+const darkTheme: ThemeConfig = {
+	algorithm: antdTheme.darkAlgorithm,
+	token: {
+		fontSize: 12,
+		fontSizeLG: 14,
+		lineHeight: 2,
+		fontSizeSM: 12,
+		borderRadius: 4,
+		colorBgBase: "#1e1e1e",
+		colorBgContainer: "#1e1e1e",
+		colorBgElevated: "#252526",
+		colorBorder: "#3c3c3c",
+		colorPrimary: "#4096ff",
+		colorLink: "#4096ff",
+	},
+	components: {
+		Select: { paddingXXS: 0 },
+		Table: {
+			paddingContentVertical: 4,
+			cellPaddingBlock: 2,
+			cellPaddingInline: 12,
+			headerSplitColor: "#3c3c3c",
+			selectionColumnWidth: 32,
+			headerBorderRadius: 0,
+			borderColor: "#3c3c3c",
+			lineHeight: 5 / 3,
+			fontSize: 12,
+		},
+		Form: { itemMarginBottom: 8, inlineItemMarginBottom: 0, margin: 0, lineHeight: 10 / 7 },
+		Card: { borderRadius: 3, headerHeight: 60, padding: 20 },
+		Input: { colorTextPlaceholder: "#8c8c8c" },
+		Button: {
+			paddingInlineSM: 12,
+			paddingBlockSM: 5,
+			contentFontSizeSM: 12,
+			contentLineHeightSM: 4 / 3,
+			controlHeightSM: 28,
+		},
+		Layout: {
+			bodyBg: "#1e1e1e",
+			headerBg: "#1e1e1e",
+			siderBg: "#1e1e1e",
+			headerHeight: 50,
+			headerPadding: 0,
+		},
+		Drawer: {
+			footerPaddingInline: 20,
+			paddingLG: 20,
+			padding: 6,
+		},
+		Modal: { zIndexPopupBase: 1000, titleFontSize: 14, titleLineHeight: 12 / 7, lineHeight: 10 / 7 },
+		Message: { zIndexPopup: 9999999999, contentPadding: 20 },
+		Menu: {
+			collapsedWidth: 48,
+			iconSize: 16,
+			itemHeight: 32,
+			itemBorderRadius: 0,
+			itemMarginBlock: 0,
+			itemMarginInline: 0,
+			zIndexPopup: 101050,
+			fontSize: 12,
+		},
+		Breadcrumb: {
+			separatorMargin: 4,
+		},
+		Notification: {
+			zIndexPopup: 999999999,
+			width: 380,
+			marginLG: 0,
+			fontSizeLG: 14,
+			fontSize: 12,
+			lineHeight: 4 / 3,
+			lineHeightLG: 10 / 7,
+			marginXS: 0,
+		},
+		Popover: {
+			zIndexPopup: 999999999,
+		},
+	},
+};
+
+export const buildTheme = (mode: VscodeThemeMode): ThemeConfig =>
+	mode === "dark" ? darkTheme : lightTheme;
+
+export default lightTheme;

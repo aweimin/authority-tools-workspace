@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { HashRouter as Router } from "react-router";
@@ -9,18 +9,31 @@ import zh_CN from "antd/lib/locale/zh_CN";
 import { ConfigProvider } from "antd";
 import { store } from "./store";
 import "./utils/tooltip";
-import theme from "./utils/theme";
+import { buildTheme } from "./utils/theme";
+import {
+	getModeFromBody,
+	subscribeVscodeTheme,
+	type VscodeThemeMode,
+} from "./utils/vscodeTheme";
+
+const Root = () => {
+	const [mode, setMode] = useState<VscodeThemeMode>(() => getModeFromBody());
+	useEffect(() => subscribeVscodeTheme(setMode), []);
+	return (
+		<Router>
+			<Provider store={store}>
+				<ConfigProvider locale={zh_CN} theme={buildTheme(mode)}>
+					<App />
+				</ConfigProvider>
+			</Provider>
+		</Router>
+	);
+};
 
 const container = document.getElementById("root");
 const root = createRoot(container as Element);
 root.render(
 	<React.StrictMode>
-		<Router>
-			<Provider store={store}>
-				<ConfigProvider locale={zh_CN} theme={theme}>
-					<App />
-				</ConfigProvider>
-			</Provider>
-		</Router>
+		<Root />
 	</React.StrictMode>
 );

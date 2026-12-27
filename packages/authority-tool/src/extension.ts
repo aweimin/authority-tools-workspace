@@ -47,6 +47,18 @@ const showStatError = (err: NodeJS.ErrnoException | null, fsPath: string) => {
 // this method is called when your extension is activated
 // your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
+	// Track open webviews so VS Code theme changes can be broadcast to all of them.
+	const activePanels = new Set<vscode.WebviewPanel>();
+	const broadcastTheme = (kind: vscode.ColorThemeKind) => {
+		for (const panel of activePanels) {
+			void panel.webview.postMessage({ type: "vscode-theme", kind });
+		}
+	};
+	context.subscriptions.push(
+		vscode.window.onDidChangeActiveColorTheme((colorTheme) => {
+			broadcastTheme(colorTheme.kind);
+		})
+	);
 	// Use the console to output diagnostic information (console.log) and errors (console.error)
 	// This line of code will only be executed once when your extension is activated
 	// console.log('Congratulations, your extension "authority-tool" is now active!');
@@ -98,6 +110,11 @@ export function activate(context: vscode.ExtensionContext) {
 					"dist/webview/index.html",
 					panel.webview
 				);
+				activePanels.add(panel);
+				void panel.webview.postMessage({
+					type: "vscode-theme",
+					kind: vscode.window.activeColorTheme.kind,
+				});
 				const handleMessage = (request: VscodeRequest) => {
 					const response: VscodeResponse = { seq: request.seq };
 					route(request)
@@ -120,6 +137,7 @@ export function activate(context: vscode.ExtensionContext) {
 				// 参考 https://blog.csdn.net/yehuozhili/article/details/111224295
 				panel.onDidDispose(
 					() => {
+						activePanels.delete(panel);
 						panel.dispose();
 					},
 					null,
