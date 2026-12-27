@@ -12,13 +12,6 @@ jobs:
     permissions:
       contents: read
       id-token: write # Required: request GitHub OIDC token for Marketplace trusted publishing
-    env:
-      # Override the machine-specific absolute paths in .npmrc so pnpm does not write to /pnpm on the runner
-      npm_config_store_dir: ${{ github.workspace }}/../.pnpm-ci/store
-      npm_config_cache_dir: ${{ github.workspace }}/../.pnpm-ci/cache
-      npm_config_state_dir: ${{ github.workspace }}/../.pnpm-ci/state
-      npm_config_global_dir: ${{ github.workspace }}/../.pnpm-ci/global
-      npm_config_global_bin_dir: ${{ github.workspace }}/../.pnpm-ci/bin
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
