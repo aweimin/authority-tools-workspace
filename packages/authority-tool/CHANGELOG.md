@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.3.0] 2026-12-27
+
+- 升级至 VS Code 1.120、TypeScript 6、Node 26 类型、ESLint 10
+- 构建链从 webpack/CRA 迁移到 Rsbuild，并整合为 pnpm workspace
+- Webview UI 升级至 React 19、Ant Design 6，主题完全跟随 VS Code 明暗主题
+- 清理 antd v3/v4 遗留选择器、CRA/Jest 遗留依赖与无用文件
+
 ## [0.2.12] 2023-11-10 19:4:55
 
 module 支持 xiaoxu 选择 group

@@ -8,10 +8,17 @@ pnpm-workspace.yaml
 src/**
 .gitignore
 .yarnrc
+.ncurc.js
+.editorconfig
+.gitattributes
+.github/**
+cc/**
+ss
 rsbuild.config.mjs
 eslint.config.mjs
 scripts/**
 vsc-extension-quickstart.md
+dist/report
 **/tsconfig.json
 **/*.map
 **/*.ts
