@@ -1,0 +1,17 @@
+.vscode/**
+.vscode-test/**
+out/**
+node_modules/**
+.pnpm/**
+pnpm-lock.yaml
+pnpm-workspace.yaml
+src/**
+.gitignore
+.yarnrc
+rsbuild.config.mjs
+eslint.config.mjs
+scripts/**
+vsc-extension-quickstart.md
+**/tsconfig.json
+**/*.map
+**/*.ts

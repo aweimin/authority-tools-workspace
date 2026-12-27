@@ -1,0 +1,45 @@
+.tool {
+	// height: calc(100% - 40px);
+	// background-color: #fff;
+	// border: 1px solid #e5e5e5;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	border-radius: 5px;
+	-webkit-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+	-moz-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+	.tags {
+		display: flex;
+		flex-flow: wrap;
+		:global(.ant-tag) {
+			margin-top: 2px;
+			margin-bottom: 2px;
+		}
+	}
+	:global(.ant-input-textarea-show-count::after) {
+		margin-bottom: -10px;
+	}
+	:global(.ant-input-textarea-show-count) {
+		height: 100px;
+	}
+	:global(.ant-btn-sm.ant-input-search-button) {
+		height: 30px;
+	}
+	.tarbar {
+		margin-bottom: 12px;
+		display: flex;
+		.search {
+			display: inline-flex;
+		}
+		.space {
+			flex: 1;
+		}
+	}
+}
+
+.btn-group {
+	margin: 10px 0;
+	:not(:first-child) {
+		margin-left: 8px;
+	}
+}

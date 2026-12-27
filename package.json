@@ -1,0 +1,13 @@
+{
+	"name": "authority-workspace",
+	"private": true,
+	"packageManager": "pnpm@12.30.1",
+	"scripts": {
+		"build": "pnpm --filter authority-ui build && pnpm --filter authority-tools compile",
+		"package": "pnpm --filter authority-tools package",
+		"sync:webview": "pnpm --filter authority-tools sync:webview",
+		"lint": "pnpm -r lint",
+		"typecheck": "pnpm --filter authority-tools exec tsc --noEmit && pnpm --filter authority-ui typecheck",
+		"test": "pnpm --filter authority-tools test"
+	}
+}

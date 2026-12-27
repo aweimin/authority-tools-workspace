@@ -1,0 +1,4 @@
+@import "../var/index.scss";
+.g2-tooltip-name {
+	word-break: break-all; //bug249222
+}

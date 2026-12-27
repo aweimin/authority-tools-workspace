@@ -1,0 +1,14 @@
+server {
+	listen  80;
+	server_name tool.aweimin.com;
+	access_log /var/log/nginx/tool.access.log;
+	location / {
+        index  index.html index.htm;
+        root   /data/web/tool/build;
+        error_page 404 = @fallback;
+    }
+    location @fallback {
+        rewrite /(.*) / break;
+        root /data/web/tool/build;
+    }
+}

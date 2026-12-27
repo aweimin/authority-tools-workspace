@@ -1,0 +1,415 @@
+@import "./antd";
+@import "./chart";
+
+$titleWeight: 600;
+
+html,
+body {
+	width: 100%;
+	height: 100%;
+	margin: 0px;
+}
+
+html {
+	overflow: auto;
+}
+
+body {
+	min-width: 1100px;
+	overflow: hidden;
+	position: relative;
+}
+
+body * {
+	box-sizing: border-box;
+}
+
+#root {
+	width: 100%;
+	height: 100%;
+}
+
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+/*滚动条轨道按钮*/
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+	width: 0px;
+	height: 0px;
+}
+
+::-webkit-scrollbar-track-piece {
+	background-color: $fill_w;
+}
+
+/*滚动条滑块*/
+::-webkit-scrollbar-thumb {
+	box-shadow: 0px 0px 0px 2px $fill_w inset;
+	background-color: $text_1;
+	border-radius: 4px;
+}
+
+.action-column {
+	text-align: left;
+
+	> * {
+		&:not(:first-child) {
+			margin-left: 5px;
+
+			.anticon::after {
+				content: "";
+				position: relative;
+				left: -28px;
+				height: 14px;
+				display: inline-block;
+			}
+		}
+		&:first-child {
+			padding-left: 0px !important;
+		}
+	}
+}
+
+.button-bar-left {
+	> *:not(:last-child) {
+		margin-right: 10px;
+	}
+}
+
+.button-bar-right {
+	text-align: right;
+
+	> *:not(:first-child) {
+		margin-left: 10px;
+	}
+}
+
+.react-grid-layout {
+	background-color: #f7f8fa;
+}
+
+.react-grid-item.react-grid-placeholder {
+	background-color: $gray_1 !important;
+}
+
+.t1 {
+	font-size: 36px !important;
+	font-weight: 600 !important;
+	line-height: 52px !important;
+}
+
+.t2 {
+	font-size: 32px !important;
+	font-weight: 600 !important;
+	line-height: 48px !important;
+}
+
+.t3 {
+	font-size: 28px !important;
+	font-weight: 600 !important;
+	line-height: 40px !important;
+}
+
+.t4 {
+	font-size: 24px !important;
+	font-weight: 600 !important;
+	line-height: 32px !important;
+}
+
+.t5 {
+	font-size: 20px !important;
+	font-weight: 600 !important;
+	line-height: 28px !important;
+}
+
+.t6 {
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	line-height: 24px !important;
+}
+
+.t7 {
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	line-height: 20px !important;
+}
+
+.t8 {
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	line-height: 16px !important;
+}
+
+.file-input-el {
+	min-width: 80px;
+
+	&:not(:last-child) {
+		margin-right: 10px;
+	}
+
+	.ant-input.ant-input-disabled {
+		background: unset;
+		cursor: text;
+	}
+}
+
+.module {
+	background-color: transparent;
+	overflow: hidden;
+	flex: 1 1;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	.content {
+		padding: $hs-module-margin-top $hs-module-margin-left;
+		display: flex;
+		overflow: hidden;
+		flex: 1;
+		.card {
+			border-radius: 6px;
+			overflow: hidden;
+			flex: 1 1;
+			display: flex;
+			flex-direction: column;
+			background-color: $fill_w;
+		}
+	}
+}
+.flex-column {
+	flex: 1 1;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+.scroll {
+	overflow-y: auto;
+}
+.detail-module {
+	background-color: transparent;
+	padding: $hs-module-margin-top $hs-module-margin-left;
+	border-radius: 6px;
+	flex: 1 1;
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 64px);
+}
+.card-title {
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.cardCls {
+	background: $fill_w;
+	font-size: $font-size-base;
+	color: $text_5;
+	border-radius: 6px;
+	border-width: 0;
+	box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.05);
+
+	&:hover {
+		box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+	}
+}
+
+.text-ellipsis {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+//用于处理andt的 radio group分开后的样式问题
+.radio-margin-buttons {
+	.ant-radio-group-outline {
+		> label {
+			border-radius: 4px;
+		}
+		> :not(:last-child) {
+			margin-right: 12px;
+		}
+		> :not(:first-child) {
+			&::before {
+				display: none;
+			}
+			border-width: 1px;
+		}
+		.ant-radio-button-wrapper-checked {
+			border-right-color: #1682d3 !important;
+			&:hover {
+				border-right-color: #3a9ee0 !important;
+			}
+			&:active {
+				border-right-color: #0961ad !important;
+			}
+		}
+
+		.ant-radio-button-wrapper-disabled {
+			border-right-color: #e5e5e5 !important;
+		}
+	}
+}
+// 处理页面高度不够时menu出滚动条，以及滚动条的样式
+.menu {
+	display: flex;
+	overflow-x: hidden;
+	overflow-y: auto;
+	flex-direction: column;
+	height: 100%;
+}
+
+.hs-steps-class {
+	.ant-steps-item-wait {
+		.ant-steps-item-icon {
+			background-color: $gray_2;
+			border-color: $gray_2;
+			& > .ant-steps-icon {
+				color: $fill_w;
+			}
+		}
+	}
+	.ant-steps-item-finish {
+		.ant-steps-item-icon {
+			background-color: $green_0;
+			.ant-steps-icon {
+				color: $fill_w;
+			}
+		}
+	}
+	.ant-steps-item-title {
+		font-size: $font-size-base;
+		line-height: 28px;
+	}
+	.ant-steps-item-icon {
+		border-width: 0px;
+		align-items: center;
+		justify-content: center;
+		display: inline-flex;
+		font-size: $font-size-base;
+		width: 28px;
+		height: 28px;
+		& > .ant-steps-icon {
+			top: 0px;
+		}
+	}
+	.ant-steps-item-title::after {
+		top: 50%;
+		transform: translateY(-50%);
+	}
+	.ant-steps-item-process {
+		.ant-steps-item-icon {
+			background: $green_0;
+		}
+	}
+	//下面对antd样式做了大改
+	@mixin ant-steps-item-fn($titleColor: $text_5, $beforeColor: $green_0, $afterColor: $gray_2) {
+		&:not(:last-child) {
+			& > .ant-steps-item-container {
+				& > .ant-steps-item-content {
+					& > .ant-steps-item-title {
+						&::before {
+							top: 50%;
+							transform: translateY(-50%);
+							height: 1px;
+							order: 9999;
+							background-color: $beforeColor;
+							margin-left: 16px;
+							content: "";
+							position: relative;
+							flex: 1 1 auto;
+						}
+					}
+				}
+			}
+		}
+		& > .ant-steps-item-container {
+			display: flex;
+			& > .ant-steps-item-content {
+				flex: 1 1 auto;
+				display: flex;
+				& > .ant-steps-item-title {
+					color: $titleColor;
+					display: flex;
+					flex: 1 1 auto;
+					padding-right: 0px;
+				}
+				& > .ant-steps-item-title {
+					&::after {
+						order: 10000;
+						background-color: $afterColor;
+						width: auto;
+						display: inline-block;
+						left: 0px;
+						position: relative;
+						flex: 1 1 auto;
+					}
+				}
+			}
+		}
+	}
+	.ant-steps-item-process {
+		@include ant-steps-item-fn();
+	}
+	.ant-steps-item-finish {
+		@include ant-steps-item-fn($text_5, $green_0, $green_0);
+	}
+	.ant-steps-item-wait {
+		@include ant-steps-item-fn($text_3, $gray_2, $gray_2);
+	}
+}
+
+//top 10 most critical cves
+.top-cve-row {
+	&:hover {
+		cursor: pointer;
+	}
+}
+.runtime-status-learning {
+	color: #34aa44;
+}
+.runtime-status-relearning {
+	color: #34aa44;
+}
+
+.g2-tooltip-list-hs {
+	padding: 0px;
+}
+
+.deploy-switch-checked-alert {
+	background-color: #f97a00 !important;
+}
+
+.deploy-switch-checked-green {
+	background-color: #34aa44 !important;
+}
+.deploy-switch-no-checked-grey {
+	background-color: #ccc !important;
+}
+
+.editable-cell {
+	position: relative;
+}
+
+.editable-cell-value-wrap {
+	height: 36px;
+	cursor: pointer;
+	padding-right: unset !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	padding: 1px 0 0 1px;
+}
+
+.editable-row:hover .editable-cell-value-wrap {
+	border-radius: 4px;
+	border: 1px solid #999;
+	padding: 0;
+}
+
+// 用于字体为蓝色可点击
+// dsgp:组件库的$geek_blue_3;
+.text-active {
+	color: #055ddc;
+	cursor: pointer;
+}
+.hs-drag-enable-cls {
+	cursor: move; //R12 FR39634 矩希要求widget 可拖动部分，有特殊的标记
+}

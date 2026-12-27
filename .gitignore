@@ -1,0 +1,12 @@
+node_modules/
+.pnpm/
+out/
+**/out/
+.vscode-test/
+**/.vscode-test/
+*.vsix
+*.log
+*.map
+*.tsbuildinfo
+.DS_Store
+.workbuddy/

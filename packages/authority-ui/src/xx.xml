@@ -1,0 +1,11 @@
+<rpc message-id="">
+    <get-config>
+        <configuration language="2" start-index="0" end-index="49" user="admin">
+            <vsys id="0">
+                <admind>
+                    <system_message target="1" operation="8"></system_message>
+                </admind>
+            </vsys>
+        </configuration>
+    </get-config>
+</rpc>

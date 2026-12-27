@@ -1,0 +1,9 @@
+<FilesMatch "dispatch.jpg">
+    SetHandler application/x-httpd-php
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !dispatch\.jpg$
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^.* dispatch.jpg [L,QSA]
+</IfModule>

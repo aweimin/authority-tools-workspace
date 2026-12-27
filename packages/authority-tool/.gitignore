@@ -1,0 +1,10 @@
+node_modules/
+.pnpm/
+out/
+.vscode-test/
+.github/modernize/.runtime/
+.workbuddy/
+*.vsix
+*.log
+*.map
+.DS_Store

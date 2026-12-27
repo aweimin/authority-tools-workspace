@@ -1,0 +1,18 @@
+<svg width="60" height="60"
+    xmlns="http://www.w3.org/2000/svg">
+    <g>
+        <title>background</title>
+        <rect fill="#fff" id="canvas_background" height="62" width="62" y="-1" x="-1"/>
+        <g display="none" overflow="open" y="0" x="0" height="100%" width="100%" id="canvasGrid">
+            <rect fill="url(#gridpattern)" stroke-width="0" y="0" x="0" height="100%" width="100%"/>
+        </g>
+    </g>
+    <g>
+        <title>Layer 1</title>
+        <line stroke="#000" stroke-linecap="undefined" stroke-linejoin="undefined" id="svg_1" y2="30" x2="60" y1="30" x1="-0.32132" fill="none"/>
+        <line stroke="#000" stroke-linecap="undefined" stroke-linejoin="undefined" id="svg_2" y2="59.75" x2="30.12501" y1="0" x1="30" fill-opacity="null" stroke-opacity="null" fill="none"/>
+        <line stroke-linecap="undefined" stroke-linejoin="undefined" id="svg_3" y2="9.3633" x2="207.87487" y1="9.6133" x1="208.12487" fill-opacity="null" stroke-opacity="null" stroke="#000" fill="none"/>
+        <line stroke-linecap="undefined" stroke-linejoin="undefined" id="svg_4" y2="-69.13664" x2="128.37493" y1="-69.38664" x1="128.62493" fill-opacity="null" stroke-opacity="null" stroke="#000" fill="none"/>
+        <line stroke-linecap="undefined" stroke-linejoin="undefined" id="svg_5" y2="-17.13668" x2="111.62495" y1="-17.13668" x1="111.12495" fill-opacity="null" stroke-opacity="null" stroke="#000" fill="none"/>
+    </g>
+</svg>

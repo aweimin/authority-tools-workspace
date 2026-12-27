@@ -1,0 +1,24 @@
+packages:
+  - 'packages/*'
+
+# 项目级配置（合并自两个子项目）
+shamefullyHoist: false
+virtualStoreDir: .pnpm
+ignoreScripts: false
+enablePrePostScripts: true
+strictPeerDependencies: false
+autoInstallPeers: false
+saveExact: true
+engineStrict: true
+minimumReleaseAge: 0
+allowBuilds:
+  "@parcel/watcher": true
+  core-js: true
+  cpu-features: true
+  esbuild: true
+  ssh2: true
+
+# 统一安全覆盖（原 authority-tool 配置，现对全 workspace 生效）
+overrides:
+  "mocha>glob": "^15.0.2"
+  minimatch: "^11.0.11"

@@ -1,0 +1,111 @@
+{
+	"name": "authority-tools",
+	"packageManager": "pnpm@12.30.1",
+	"publisher": "wangzhen",
+	"displayName": "Authority Tools",
+	"description": "Authority Edit Tools",
+	"version": "0.2.12",
+	"engines": {
+		"vscode": "^1.120.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"activationEvents": [
+		"onFileSystem:file"
+	],
+	"main": "./dist/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "aweimin.webview.authority",
+				"title": "Auto Authority"
+			},
+			{
+				"command": "aweimin.webview.jsonsort",
+				"title": "JSON Sort"
+			},
+			{
+				"command": "aweimin.webview.filecheck",
+				"title": "File Check"
+			},
+			{
+				"command": "aweimin.webview.format",
+				"title": "Prettier Format"
+			}
+		],
+		"submenus": [
+			{
+				"id": "aweimin.menulist",
+				"label": "File Tool"
+			}
+		],
+		"menus": {
+			"aweimin.menulist": [
+				{
+					"command": "aweimin.webview.jsonsort"
+				},
+				{
+					"command": "aweimin.webview.filecheck"
+				}
+			],
+			"editor/context": [
+				{
+					"when": "editorFocus",
+					"command": "aweimin.webview.authority",
+					"group": "aweimin"
+				},
+				{
+					"when": "editorFocus",
+					"submenu": "aweimin.menulist",
+					"group": "aweimin"
+				}
+			],
+			"editor/title": [],
+			"editor/title/context": [],
+			"explorer/context": [
+				{
+					"command": "aweimin.webview.authority",
+					"group": "aweimin@1"
+				},
+				{
+					"command": "aweimin.webview.format",
+					"group": "aweimin@0"
+				},
+				{
+					"submenu": "aweimin.menulist",
+					"group": "aweimin@2"
+				}
+			]
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "pnpm run package",
+		"compile": "rsbuild build",
+		"watch": "rsbuild build --watch",
+		"package": "pnpm run sync:webview && rsbuild build --mode production",
+		"sync:webview": "node scripts/sync-webview.mjs",
+		"compile-tests": "tsc -p . --outDir out",
+		"watch-tests": "tsc -p . -w --outDir out",
+		"pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+		"lint": "eslint src --ext ts",
+		"test": "node ./out/test/runTest.js"
+	},
+	"devDependencies": {
+		"@rsbuild/core": "^2.3.10",
+		"@types/mocha": "^10.0.10",
+		"@types/node": "^26.6.12",
+		"@types/vscode": "~1.120.0",
+		"@vscode/test-electron": "^4.0.0",
+		"eslint": "^10.17.0",
+		"glob": "^15.0.16",
+		"mocha": "^12.0.3",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.77.0"
+	},
+	"license": "BSD",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/aweimin/authority-tools.git"
+	}
+}
