@@ -1,46 +1,38 @@
-# Getting Started with Create React App
+# authority-ui（Webview 前端）
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+`authority-ui@0.1.0`（private）— `authority-tools` VS Code 扩展的 Webview 用户界面。
 
-## Available Scripts
+- 构建工具：Rsbuild 2（已从 CRA / webpack 迁移）
+- 所属 workspace：[authority-tools-workspace](../../README.md)
+- 宿主扩展：[packages/authority-tool](../authority-tool/README.md)
 
-In the project directory, you can run:
+## 技术栈
 
-### `npm start`
+React 19、TypeScript 6、Ant Design 6、Redux Toolkit / React Redux、React Router、moment / moment-timezone、Sass、SVGR。
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## 开发
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+在 workspace 根目录执行：
 
-### `npm test`
+```bash
+pnpm --filter authority-ui start       # Rsbuild 开发服务器
+pnpm --filter authority-ui build       # 构建到 build/
+pnpm --filter authority-ui lint        # ESLint 10
+pnpm --filter authority-ui lint:fix    # 自动修复
+pnpm --filter authority-ui typecheck   # tsc --noEmit
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+`rsbuild.config.ts` 使用 `./public/index.html` 模板、相对资源前缀 `./`，并通过 `~/`  alias 指向 `src/` 及各子目录；`browserslist` 决定编译目标。
 
-### `npm run build`
+## 与扩展的集成
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+本包不单独发布。扩展打包时，`packages/authority-tool/scripts/sync-webview.mjs` 会执行本包的 `build` 并将 `build/` 同步到 `packages/authority-tool/dist/webview/`，同时写入 `webview-version.json` 记录 UI 版本与提交号。
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+在根目录运行 `pnpm run sync:webview` 或 `pnpm run package` 即可完成一次完整同步；`AUTHORITY_UI_DIR` 可覆盖 UI 目录位置。
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 主要目录
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `src/`：应用源码与样式（`.scss`）
+- `src/env.d.ts`：SCSS / SVG / 图片模块声明
+- `public/index.html`、`public/favicon.ico`：HTML 模板与图标
+- `build/`：Rsbuild 输出（git 忽略，由同步脚本消费）

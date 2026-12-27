@@ -20,5 +20,8 @@ allowBuilds:
 
 # 统一安全覆盖（原 authority-tool 配置，现对全 workspace 生效）
 overrides:
-  "mocha>glob": "^15.0.2"
+  glob: "^15.0.16"
   minimatch: "^11.0.11"
+  # @rsbuild/plugin-svgr -> svgo -> css-select 链的补丁版本
+  domutils: "^4.1.2"
+  css-what: "^8.1.0"
